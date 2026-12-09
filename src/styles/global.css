@@ -2,3 +2,7 @@
 
 @media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero-copy,.hero-art{min-width:0}.hero-art{padding-inline:12px}.diagram-row{gap:8px}.diagram-row .diagram-node{min-width:0;padding-inline:8px}}
 
+
+.role-label{font-size:12px;font-weight:600;color:#bccbd5;margin:-7px 0 15px}
+[data-theme="light"] .role-label{color:#435c6b}
+
