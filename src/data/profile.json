@@ -1,0 +1,14 @@
+{
+  "name": "Your Name",
+  "title": "Network Operations Engineer | Aspiring Network Automation Engineer",
+  "location": "Location available on request",
+  "summary": "Network Operations Engineer with approximately five years of hands-on routing and switching experience. Building on a Cisco networking foundation through practical Python, Linux, and network automation projects.",
+  "about": "I work in network operations, where routing, switching, and disciplined troubleshooting are the foundation of my engineering practice. I am developing toward network automation by pairing that operational context with Python, Linux, version control, and automation tools. My portfolio separates established networking experience from skills I am actively learning and project work I have actually completed. I value small, testable changes, clear documentation, and validation that reflects how networks behave.",
+  "motivation": "I want to make repeatable network work safer and easier to validate, starting with Cisco environments and growing toward multi-vendor automation.",
+  "objective": "Network Automation Engineer",
+  "email": "",
+  "linkedin": "",
+  "github": "https://github.com/athulkrish-5127",
+  "resume": "/resume/resume.pdf",
+  "resumeAvailable": false
+}

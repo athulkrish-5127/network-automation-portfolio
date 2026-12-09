@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){return (await getCollection('articles')).map(article=>({params:{slug:article.id.replace(/\.md$/, '')},props:{article}}));}
+const {article}=Astro.props; const {Content}=await render(article); const d=article.data;
+---
+<Base title={d.title} description={d.description}><article class="shell article-page"><nav class="breadcrumbs"><a href="/articles/">Technical notes</a><span>/</span><span>{d.category}</span></nav><header class="doc-header"><p class="eyebrow">{d.category} · {d.published.toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric'})}</p><h1>{d.title}</h1><p class="hero-lede">{d.description}</p><div class="tag-list">{d.tags.map(t=><span class="tag">{t}</span>)}</div></header><div class="prose doc-content"><Content /></div></article></Base>

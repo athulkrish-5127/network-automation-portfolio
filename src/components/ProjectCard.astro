@@ -1,0 +1,13 @@
+---
+const { project } = Astro.props;
+const { title, description, category, technologies, status, featured, image, github, demo } = project.data;
+---
+<article class="project-card" data-category={category}>
+  <a class="project-visual" href={`/projects/${project.id.replace(/\.md$/, '')}/`} aria-label={`Read ${title} documentation`}>
+    {image ? <img src={image} alt={`Diagram for ${title}`} loading="lazy" /> : <div class="diagram-placeholder" aria-hidden="true"><span>DEVICE</span><i>↔</i><span>AUTOMATION</span><i>↔</i><span>VALIDATION</span></div>}
+    <span class={`status status-${status.toLowerCase().replace(' ', '-')}`}>{status}</span>
+  </a>
+  <div class="project-card-body"><div class="eyebrow">{category}{featured && <span> · FEATURED</span>}</div><h3><a href={`/projects/${project.id.replace(/\.md$/, '')}/`}>{title}</a></h3><p>{description}</p><div class="tag-list">{technologies.map((tech: string) => <span class="tag">{tech}</span>)}</div>
+    <div class="project-links"><a href={`/projects/${project.id.replace(/\.md$/, '')}/`}>View details <span aria-hidden="true">↗</span></a>{github && <a href={github}>Repository</a>}{demo && <a href={demo}>Demo</a>}</div>
+  </div>
+</article>

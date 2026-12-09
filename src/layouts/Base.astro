@@ -1,0 +1,36 @@
+---
+import navigation from '../data/navigation.json';
+import profile from '../data/profile.json';
+import '../styles/global.css';
+const { title = profile.title, description = profile.summary } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101a27" />
+    <title>{title} · {profile.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header"><a class="brand" href="/" aria-label={`${profile.name}, home`}><span class="brand-mark">N<span>.</span></span><span>{profile.name}</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">{navigation.map((item) => <a href={item.href} class={item.href === '/contact/' ? 'nav-contact' : undefined}>{item.label}</a>)}</nav>
+      <button class="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer"><span>© {new Date().getFullYear()} {profile.name}</span><span>Built around networks, automation, and verified progress.</span><a href="#main">Back to top ↑</a></footer>
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#site-nav');
+      toggle?.addEventListener('click', () => { const expanded = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!expanded)); nav?.classList.toggle('open', !expanded); });
+      const theme = document.querySelector('.theme-toggle');
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+      theme?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; localStorage.setItem('theme', next); });
+    </script>
+  </body>
+</html>

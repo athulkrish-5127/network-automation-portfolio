@@ -1,0 +1,7 @@
+[
+  {"category":"Networking","items":[["Cisco routing and switching","Experienced"],["TCP/IP","Experienced"],["VLANs","Experienced"],["STP","Experienced"],["OSPF","Experienced"],["BGP","Working Knowledge"],["ACLs","Working Knowledge"],["Network troubleshooting","Experienced"]]},
+  {"category":"Programming","items":[["Python","Learning"],["JSON","Learning"],["YAML","Learning"],["REST APIs","Learning"]]},
+  {"category":"Network Automation","items":[["Netmiko","Learning"],["NAPALM","Learning"],["Ansible","Learning"],["RESTCONF","Planned"],["NETCONF","Planned"],["Nornir","Planned"]]},
+  {"category":"Operating Systems and Tools","items":[["Linux","Learning"],["Ubuntu / WSL2","Learning"],["Git","Learning"],["GitHub","Learning"],["VS Code","Working Knowledge"],["Docker","Planned"],["Containerlab","Planned"]]},
+  {"category":"Testing and DevOps","items":[["pytest","Planned"],["GitHub Actions","Planned"],["CI/CD","Planned"],["Configuration validation","Learning"]]}
+]
